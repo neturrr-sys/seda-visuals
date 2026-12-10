@@ -1,16 +1,19 @@
 plugins {
-    id 'fabric-loom' version "${loom_version}"
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 }
 
-version = project.mod_version
-group = project.maven_group
+loom {
+    splitEnvironmentSourceSets()
 
-base {
-    archivesName = project.archives_base_name
+    mods {
+        "seda_visuals" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
 }
 
 repositories {
-    mavenCentral()
 }
 
 dependencies {
@@ -29,9 +32,9 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
     it.options.release = 21
-    it.options.encoding = 'UTF-8'
 }
 
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
+}
