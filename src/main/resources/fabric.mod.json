@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "seda_visuals",
+  "version": "${version}",
+  "name": "Seda Visuals",
+  "description": "Glass-style visual client mod: ClickGUI, HUD modules and world visuals.",
+  "authors": ["Seda"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "ru.seda.visuals.SedaVisualsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
